@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Event Registration &amp; Check-In — GDGC MSIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00545A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0B6E75',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#8A5100',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#492900',
+        'tertiary': '#733D17',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE5',
+        'on-tertiary-container': '#522300',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D5325',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F6FAFB',
+        'on-background': '#181C1D',
+        'surface': '#F6FAFB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F4F5',
+        'surface-container': '#EAEFF0',
+        'surface-container-high': '#E5E9EA',
+        'surface-container-highest': '#DFE3E4',
+        'on-surface': '#181C1D',
+        'on-surface-variant': '#3E494A',
+        'outline': '#6F797A',
+        'outline-variant': '#BEC8C9',
+        'ink': '#1E1E1E',
+        'dark-primary': '#84D3DB',
+        'dark-on-primary': '#00363A',
+        'dark-primary-container': '#68B7BF',
+        'dark-on-primary-container': '#002022',
+        'dark-secondary': '#FFB86E',
+        'dark-on-secondary': '#492900',
+        'dark-success': '#81C995',
+        'dark-on-success': '#0D5325',
+        'dark-success-container': '#0D5325',
+        'dark-on-success-container': '#E6F4EA',
+        'dark-surface': '#0F1415',
+        'dark-surface-container-lowest': '#181C1D',
+        'dark-surface-container-low': '#1C2021',
+        'dark-surface-container': '#262B2C',
+        'dark-on-surface': '#DFE3E4',
+        'dark-on-surface-variant': '#BEC8C9',
+        'dark-outline': '#889394',
+        'dark-outline-variant': '#3E494A',
+        'dark-ink': '#3E494A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'card': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Organizer App Header -->
+    <header class="w-full border-b border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="w-full max-w-6xl mx-auto px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-md">
+          <div class="w-12 h-9 rounded bg-surface-container-low border border-outline-variant dark:border-dark-outline-variant flex items-center justify-center p-1">
+            <img src="data:image/png;base64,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" alt="GDGC MSIT logo" class="w-full h-full object-contain mix-blend-multiply">
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface dark:text-dark-on-surface leading-none" data-design-text-token="title-md">GDGC MSIT</span>
+            <span class="font-mono text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Cloud &amp; AI Builders Sprint</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- Light / Dark Theme Switcher -->
+          <div role="group" aria-label="Theme mode" class="inline-flex items-center p-gutter-xs rounded-full bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant">
+            <button id="theme-light-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-ink dark:border-dark-outline font-body text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">light_mode</span>
+              <span data-design-text-token="label-md">Light</span>
+            </button>
+            <button id="theme-dark-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface font-body text-label-md transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">dark_mode</span>
+              <span data-design-text-token="label-md">Dark</span>
+            </button>
+          </div>
+
+          <!-- Organizer Badge -->
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+            <span class="font-mono text-label-sm" data-design-text-token="label-sm">Campus Event Check-In</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <p id="auth-status" class="font-body text-body-md" role="status" aria-live="polite">Sign in with Google to register or view your pass.</p>
+            <button id="loginBtn" data-google-sign-in type="button" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-body text-label-lg">Continue with Google</button>
+            <button id="logoutBtn" type="button" hidden class="px-gutter-md py-2 rounded bg-surface-container-high dark:bg-dark-surface-container text-on-surface dark:text-dark-on-surface font-body text-label-lg">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="landing-page" class="w-full max-w-6xl mx-auto flex-1 px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <section class="rounded-card border-2 border-ink dark:border-dark-ink bg-primary dark:bg-dark-primary p-gutter-xl shadow-[4px_4px_0px_#1E1E1E] dark:shadow-[4px_4px_0px_#000000]">
+        <p class="font-mono text-label-md text-on-primary dark:text-dark-on-primary">JOIN THE INNOVATION</p>
+        <h1 class="mt-gutter-sm font-headline text-display-lg text-on-primary dark:text-dark-on-primary">Cloud &amp; AI Builders Sprint</h1>
+        <p class="mt-gutter-md font-body text-body-lg text-on-primary dark:text-dark-on-primary">📅 Monday, December 28, 2026 at 2:00 PM</p>
+        <p class="mt-gutter-xs font-body text-body-lg text-on-primary dark:text-dark-on-primary">📍 J.C. Bose Auditorium, MSIT</p>
+        <p class="mt-gutter-md max-w-3xl font-body text-body-lg text-on-primary dark:text-dark-on-primary">Log in with your Google account to claim your seat and unlock your live digital pass.</p>
+        <button id="hero-login-btn" data-google-sign-in type="button" class="mt-gutter-lg px-gutter-lg py-3 rounded bg-surface-container-lowest text-primary border-2 border-ink font-body text-label-lg">Continue with Google</button>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <div class="rounded-card border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-lg">
+          <h2 class="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">Event Overview</h2>
+          <p class="mt-gutter-sm font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">A fast-paced, hands-on afternoon session where students team up to prototype smart web apps powered by cloud backends and generative AI. Whether you're deploying your first project or scaling a side hustle, bring your laptop and build something live before the day ends.</p>
+        </div>
+        <div class="rounded-card border border-outline-variant dark:border-dark-outline-variant bg-surface-container-lowest dark:bg-dark-surface-container-lowest p-gutter-lg">
+          <h2 class="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">What's Inside</h2>
+          <ol class="mt-gutter-sm flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
+            <li><span class="font-mono text-primary dark:text-dark-primary">2:00 PM</span> — Check-In &amp; Networking</li>
+            <li><span class="font-mono text-primary dark:text-dark-primary">2:30 PM</span> — Lightning Keynote: Modern Serverless &amp; AI Workflows</li>
+            <li><span class="font-mono text-primary dark:text-dark-primary">3:00 PM</span> — Guided Build Sprint (Teams or Solo)</li>
+            <li><span class="font-mono text-primary dark:text-dark-primary">4:45 PM</span> — Live Demo Showcase &amp; Closing Notes</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- Main Organizer Content -->
+    <main id="organizer-dashboard" hidden class="w-full max-w-6xl mx-auto flex-1 px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Page Header + Attendance Summary -->
+      <section class="flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">Registered Digital Passes</h1>
+          <p class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            Verify student passes at the venue and click Check In to record attendance.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="px-gutter-md py-2 rounded bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-primary dark:text-dark-primary" aria-hidden="true">badge</span>
+            <span id="stat-total" class="font-mono text-mono-md text-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">0 Registered</span>
+          </div>
+          <div class="px-gutter-md py-2 rounded bg-success-container dark:bg-dark-success-container border border-success dark:border-dark-success flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-on-success-container dark:text-dark-on-success-container" aria-hidden="true">how_to_reg</span>
+            <span id="stat-checked" class="font-mono text-mono-md text-on-success-container dark:text-dark-on-success-container tabular-nums" data-design-text-token="mono-md">0 Checked In</span>
+          </div>
+          <div class="px-gutter-md py-2 rounded bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-secondary dark:text-dark-secondary" aria-hidden="true">schedule</span>
+            <span id="stat-pending" class="font-mono text-mono-md text-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">0 Pending</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Selector, Search & Status Filter Bar -->
+      <section aria-label="Filter registered passes" class="bg-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-card border border-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md flex-1">
+          <label class="relative flex items-center flex-1 min-w-[240px] max-w-sm">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant dark:text-dark-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="pass-search" type="search" placeholder="Search name, roll no, or pass code" class="w-full pl-10 pr-gutter-md py-2 rounded bg-surface-container-low dark:bg-dark-surface-container text-on-surface dark:text-dark-on-surface font-body text-body-md border border-outline dark:border-dark-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none placeholder:text-on-surface-variant/60">
+          </label>
+        </div>
+
+        <div role="group" aria-label="Attendance status filter" class="inline-flex items-center p-gutter-xs rounded bg-surface-container dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant gap-gutter-xs">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn px-3 py-1.5 rounded-sm bg-surface-container-lowest dark:bg-dark-surface-container-lowest text-on-surface dark:text-dark-on-surface border border-ink dark:border-dark-outline font-body text-label-md cursor-pointer">
+            <span data-design-text-token="label-md">All</span>
+          </button>
+          <button type="button" data-filter="pending" aria-pressed="false" class="filter-btn px-3 py-1.5 rounded-sm text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface font-body text-label-md cursor-pointer">
+            <span data-design-text-token="label-md">Pending</span>
+          </button>
+          <button type="button" data-filter="checked" aria-pressed="false" class="filter-btn px-3 py-1.5 rounded-sm text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface font-body text-label-md cursor-pointer">
+            <span data-design-text-token="label-md">Checked In</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Registered Digital Passes Grid -->
+      <section aria-label="Student digital passes" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch" id="passes-grid">
+        <template id="card-template">
+          <article class="pass-card h-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-card border-2 border-ink dark:border-dark-ink shadow-[3px_3px_0px_#1E1E1E] dark:shadow-[3px_3px_0px_#000000] p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-label-sm text-primary dark:text-dark-primary tabular-nums" data-field="pass-id"></span>
+                  <h2 class="font-headline text-title-lg text-on-surface dark:text-dark-on-surface" data-field="name"></h2>
+                </div>
+                <span class="status-badge inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-body text-label-md shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" data-field="status-icon">schedule</span>
+                  <span data-field="status">Pending</span>
+                </span>
+              </header>
+              <div class="rounded bg-surface-container-low dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant p-gutter-md">
+                <p class="font-body text-label-lg text-on-surface dark:text-dark-on-surface">Cloud &amp; AI Builders Sprint</p>
+                <p class="mt-gutter-xs font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Monday, December 28, 2026 at 2:00 PM</p>
+                <p class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">J.C. Bose Auditorium, MSIT</p>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm p-gutter-md rounded bg-surface-container-low dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant">
+                <div class="flex flex-col">
+                  <span class="font-body text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Roll Number</span>
+                  <span class="font-mono text-mono-md text-on-surface dark:text-dark-on-surface tabular-nums" data-field="roll-number"></span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Branch</span>
+                  <span class="font-body text-body-md text-on-surface dark:text-dark-on-surface" data-field="branch"></span>
+                </div>
+                <div class="col-span-2 flex flex-col">
+                  <span class="font-body text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Email ID</span>
+                  <span class="font-mono text-label-sm text-on-surface dark:text-dark-on-surface" data-field="email"></span>
+                </div>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="checkin-time font-mono text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant"></span>
+              <button type="button" data-action="check-in" class="checkin-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2 rounded bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary border-2 border-ink dark:border-dark-ink shadow-[2px_2px_0px_#1E1E1E] dark:shadow-[2px_2px_0px_#000000] hover:bg-primary-container dark:hover:bg-dark-primary-container active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">how_to_reg</span>
+                <span class="font-body text-label-lg">Mark Checked In</span>
+              </button>
+            </footer>
+          </article>
+        </template>
+      </section>
+    </main>
+
+    <main id="student-dashboard" hidden class="w-full max-w-6xl mx-auto flex-1 px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <section id="registration-view" hidden class="bg-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-card border border-outline-variant dark:border-dark-outline-variant p-gutter-lg">
+        <h1 class="font-headline text-headline-md text-on-surface dark:text-dark-on-surface">Register for the Event</h1>
+        <p class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Complete your registration once to get your digital pass.</p>
+        <form id="registration-form" class="mt-gutter-md grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="font-body text-label-md">Name
+            <input id="registration-name" name="name" type="text" autocomplete="name" readonly required maxlength="120" class="mt-gutter-xs w-full px-gutter-md py-2 rounded bg-surface-container-low dark:bg-dark-surface-container text-on-surface dark:text-dark-on-surface border border-outline dark:border-dark-outline">
+            <span class="font-body text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant">Name is taken from your Google account.</span>
+          </label>
+          <label class="font-body text-label-md">Roll Number
+            <input name="rollNumber" type="text" required maxlength="32" class="mt-gutter-xs w-full px-gutter-md py-2 rounded bg-surface-container-low dark:bg-dark-surface-container text-on-surface dark:text-dark-on-surface border border-outline dark:border-dark-outline">
+          </label>
+          <label class="font-body text-label-md">Branch
+            <select name="branch" required class="mt-gutter-xs w-full px-gutter-md py-2 rounded bg-surface-container-low dark:bg-dark-surface-container text-on-surface dark:text-dark-on-surface border border-outline dark:border-dark-outline">
+              <option value="">Select branch</option>
+              <option value="IT">IT</option>
+              <option value="CSE">CSE</option>
+              <option value="ECE">ECE</option>
+              <option value="EE">EE</option>
+              <option value="ME">ME</option>
+              <option value="CE">CE</option>
+            </select>
+          </label>
+          <label class="font-body text-label-md">Email
+            <input id="registration-email" name="email" type="email" readonly required class="mt-gutter-xs w-full px-gutter-md py-2 rounded bg-surface-container-low dark:bg-dark-surface-container text-on-surface dark:text-dark-on-surface border border-outline dark:border-dark-outline">
+          </label>
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <button id="registration-submit" type="submit" class="self-start px-gutter-lg py-2 rounded bg-primary dark:bg-dark-primary text-on-primary dark:text-dark-on-primary border-2 border-ink dark:border-dark-ink font-body text-label-lg">Submit Registration</button>
+            <p id="registration-error" class="font-body text-body-md text-error dark:text-error" role="alert" hidden></p>
+          </div>
+        </form>
+      </section>
+
+      <section id="student-pass" hidden class="bg-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-card border-2 border-ink dark:border-dark-ink shadow-[3px_3px_0px_#1E1E1E] dark:shadow-[3px_3px_0px_#000000] p-gutter-lg">
+        <p class="font-mono text-label-sm text-primary dark:text-dark-primary">DIGITAL EVENT PASS</p>
+        <h1 class="mt-gutter-xs font-headline text-headline-md text-on-surface dark:text-dark-on-surface" data-student-field="name"></h1>
+        <div class="mt-gutter-md rounded bg-surface-container-low dark:bg-dark-surface-container border border-outline-variant dark:border-dark-outline-variant p-gutter-md">
+          <h2 class="font-body text-label-lg text-on-surface dark:text-dark-on-surface">Cloud &amp; AI Builders Sprint</h2>
+          <p class="mt-gutter-xs font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">Monday, December 28, 2026 at 2:00 PM</p>
+          <p class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">J.C. Bose Auditorium, MSIT</p>
+        </div>
+        <dl class="mt-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div><dt class="font-body text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Roll Number</dt><dd class="font-mono text-body-md" data-student-field="rollNumber"></dd></div>
+          <div><dt class="font-body text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Branch</dt><dd class="font-body text-body-md" data-student-field="branch"></dd></div>
+          <div class="sm:col-span-2"><dt class="font-body text-label-md text-on-surface-variant dark:text-dark-on-surface-variant">Email</dt><dd class="font-body text-body-md" data-student-field="email"></dd></div>
+        </dl>
+        <p class="mt-gutter-md font-body text-body-md">Entry status: <span id="student-pass-status" class="badge rounded-full px-3 py-1 bg-secondary-container text-on-secondary-container">Registered</span></p>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full max-w-6xl mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between text-on-surface-variant dark:text-dark-on-surface-variant border-t border-outline-variant dark:border-dark-outline-variant">
+      <span class="font-mono text-label-sm" data-design-text-token="label-sm">GDGC MSIT · Janakpuri, New Delhi</span>
+      <span class="font-mono text-label-sm" data-design-text-token="label-sm">Campus Event Registration &amp; Check-In</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Theme Switcher
+      const rootEl = document.documentElement;
+      const lightBtn = document.getElementById('theme-light-btn');
+      const darkBtn = document.getElementById('theme-dark-btn');
+
+      const themeActiveClasses = [
+        'bg-surface-container-lowest',
+        'dark:bg-dark-surface-container-lowest',
+        'text-on-surface',
+        'dark:text-dark-on-surface',
+        'border',
+        'border-ink',
+        'dark:border-dark-outline'
+      ];
+      const themeInactiveClasses = [
+        'text-on-surface-variant',
+        'dark:text-dark-on-surface-variant',
+        'hover:text-on-surface',
+        'dark:hover:text-dark-on-surface'
+      ];
+
+      function setTheme(mode) {
+        const isDark = mode === 'dark';
+        rootEl.classList.toggle('dark', isDark);
+        lightBtn.setAttribute('aria-pressed', String(!isDark));
+        darkBtn.setAttribute('aria-pressed', String(isDark));
+        if (isDark) {
+          darkBtn.classList.add(...themeActiveClasses);
+          darkBtn.classList.remove(...themeInactiveClasses);
+          lightBtn.classList.remove(...themeActiveClasses);
+          lightBtn.classList.add(...themeInactiveClasses);
+        } else {
+          lightBtn.classList.add(...themeActiveClasses);
+          lightBtn.classList.remove(...themeInactiveClasses);
+          darkBtn.classList.remove(...themeActiveClasses);
+          darkBtn.classList.add(...themeInactiveClasses);
+        }
+        try { localStorage.setItem('gdgc-msit-theme', mode); } catch (e) {}
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('gdgc-msit-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') setTheme(savedTheme);
+      } catch (e) {}
+
+      lightBtn.addEventListener('click', () => setTheme('light'));
+      darkBtn.addEventListener('click', () => setTheme('dark'));
+
+
+    })();
+  </script>
+  <script type="module" src="app.js"></script>
+</body></html>

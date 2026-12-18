@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // True only if the signed-in user's email has a document in /organizers
+    function isOrganizer() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/organizers/$(request.auth.token.email));
+    }
+
+    match /organizers/{email} {
+      // A user can read only their own organizer document (lets the app detect the role)
+      allow read: if signedIn() && request.auth.token.email == email;
+      allow write: if false; // organizers are managed manually in the console
+    }
+
+    match /students/{uid} {
+      // Students read only their own pass; organizers read everyone
+      allow read: if signedIn() && (request.auth.uid == uid || isOrganizer());
+
+      // Registration: own doc only, exact fields, starts as "registered",
+      // and the email must match the Google account
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasAll(['name','rollNumber','branch','email','status','createdAt'])
+        && request.resource.data.keys().hasOnly(['name','rollNumber','branch','email','status','createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.rollNumber is string
+        && request.resource.data.rollNumber.size() > 0
+        && request.resource.data.rollNumber.size() <= 32
+        && request.resource.data.branch is string
+        && request.resource.data.branch.size() > 0
+        && request.resource.data.branch.size() <= 64
+        && request.resource.data.email is string
+        && request.resource.data.status == 'registered'
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time;
+
+      // Check-in: organizers may only flip status registered → checked_in
+      // and set checkedInAt. Nothing else can change.
+      allow update: if isOrganizer()
+        && resource.data.status == 'registered'
+        && request.resource.data.status == 'checked_in'
+        && request.resource.data.diff(resource.data).affectedKeys().hasAll(['status','checkedInAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','checkedInAt'])
+        && request.resource.data.checkedInAt == request.time;
+
+      allow delete: if false;
+    }
+  }
+}
